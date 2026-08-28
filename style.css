@@ -74,7 +74,7 @@ body {
 }
 
 .cyber-header h1 {
-  font-size: 2.2rem;
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
   color: var(--neon-cyan);
   text-shadow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-cyan);
   letter-spacing: 2px;
@@ -88,26 +88,35 @@ body {
   margin-top: 5px;
 }
 
-/* 倒數發射區 */
+/* 倒數發射區 (已修正重疊問題) */
 .launch-section {
   text-align: center;
   margin-bottom: 25px;
   background: rgba(0, 0, 0, 0.6);
-  padding: 15px;
+  padding: 20px 15px;
   border: 1px solid var(--neon-purple);
   box-shadow: inset 0 0 15px rgba(176, 38, 255, 0.3);
   border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 .countdown-display {
-  font-size: 3rem;
+  font-size: clamp(1.8rem, 5vw, 3rem);
   font-weight: 900;
-  height: 70px;
-  line-height: 70px;
+  min-height: 60px;
+  height: auto;
+  line-height: 1.2;
   color: #fff;
   text-shadow: 0 0 15px var(--neon-purple), 0 0 30px var(--neon-purple);
-  margin-bottom: 8px;
+  margin-bottom: 15px;
   transition: transform 0.1s ease-in-out;
+  word-break: break-word;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .countdown-display.active {
@@ -127,6 +136,8 @@ body {
   transition: all 0.2s;
   box-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
   text-shadow: 0 0 5px var(--neon-cyan);
+  width: auto;
+  max-width: 100%;
 }
 
 .cyber-btn:hover {
@@ -153,6 +164,7 @@ body {
   margin-bottom: 20px;
   font-size: 0.9rem;
   color: var(--neon-cyan);
+  flex-wrap: wrap;
 }
 
 .config-section input {
@@ -307,8 +319,18 @@ body {
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
+/* 手機與窄螢幕適應 */
 @media (max-width: 650px) {
-  .scoreboard { flex-direction: column; }
-  .vs-divider { margin: -10px 0; }
-  .player-card { width: 100%; }
+  .cyber-container {
+    padding: 15px;
+  }
+  .scoreboard { 
+    flex-direction: column; 
+  }
+  .vs-divider { 
+    margin: 10px 0; 
+  }
+  .player-card { 
+    width: 100%; 
+  }
 }
